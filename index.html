@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="tg">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Қуръон бо Тафсири Осонбаён — Барномаи мобилӣ барои Android</title>
+    <meta name="description"
+        content="Барномаи мобилии Қуръон бо Тафсири Осонбаён барои Android. Матни Қуръон бо тарҷумаи тоҷикӣ ва русӣ, тафсир, вақтҳои намоз ва тасбеҳ. Комилан ройгон ва бе таблиғ.">
+
+    <!-- Open Graph for Social Media -->
+    <meta property="og:title" content="Қуръон бо Тафсири Осонбаён — Барномаи мобилӣ">
+    <meta property="og:description"
+        content="Матни Қуръон, тарҷумаи тоҷикӣ ва русӣ, тафсири Абуаломуддин, вақтҳои намоз ва тасбеҳ. Ройгон ва бе таблиғ.">
+    <meta property="og:image" content="assets/app_mockup.png">
+    <meta property="og:type" content="website">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Amiri:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Style -->
+    <style>
+        :root {
+            --bg-dark: #09090B;
+            /* App dark background */
+            --bg-card: #16171A;
+            /* App elevated card surface */
+            --bg-card-hover: #1e1f22;
+            /* Slightly lighter card on hover */
+            --primary: #08584E;
+            /* App deep green */
+            --primary-hover: #0c7366;
+            /* Lighter green for active state */
+            --accent: #F5CC3D;
+            /* App warm gold */
+            --text-main: #F3F4F6;
+            /* App off-white text */
+            --text-muted: #A5A5A8;
+            /* App muted text */
+            --border: #232427;
+            /* App border */
+            --border-hover: #323337;
+            /* Highlighted border */
+            --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Container */
+        .container {
+            width: 100%;
+            max-width: 500px;
+            /* Mobile first ceiling */
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            background-color: rgba(9, 9, 11, 0.9);
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo-wrap {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            width: 36px;
+            height: 36px;
+            object-fit: contain;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .brand-name {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-main);
+            letter-spacing: -0.3px;
+        }
+
+        .brand-name span {
+            color: var(--accent);
+        }
+
+        .btn-header {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--accent);
+            border: 1px solid var(--border);
+            background: rgba(245, 204, 61, 0.08);
+            padding: 7px 14px;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .btn-header:active {
+            transform: scale(0.96);
+            background: rgba(245, 204, 61, 0.15);
+            border-color: var(--accent);
+        }
+
+        /* Main Hero Section */
+        .hero {
+            padding: 36px 0 20px 0;
+            text-align: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(245, 204, 61, 0.1);
+            border: 1px solid rgba(245, 204, 61, 0.2);
+            color: var(--accent);
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 500;
+            margin-bottom: 20px;
+            letter-spacing: 0.1px;
+        }
+
+        .hero-title {
+            font-size: 30px;
+            font-weight: 800;
+            line-height: 1.25;
+            letter-spacing: -0.8px;
+            margin-bottom: 14px;
+            color: var(--text-main);
+        }
+
+        .hero-title span {
+            color: var(--accent);
+        }
+
+        .hero-subtitle {
+            font-size: 14.5px;
+            color: var(--text-muted);
+            margin-bottom: 28px;
+            padding: 0 10px;
+            font-weight: 400;
+        }
+
+        /* CTA Download Area */
+        .cta-container {
+            margin-bottom: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .store-badge-link {
+            display: inline-flex;
+            align-items: center;
+            transition: transform 0.18s ease, opacity 0.18s ease;
+            border-radius: 10px;
+            text-decoration: none;
+        }
+
+        .store-badge-link:active, .store-badge-link:hover {
+            transform: scale(0.96);
+            opacity: 0.88;
+        }
+
+        .store-badge-img {
+            height: 50px;
+            width: auto;
+            display: block;
+        }
+
+        /* Sticky smaller badges */
+        .sticky-badge-img {
+            height: 42px;
+            width: auto;
+            display: block;
+        }
+
+        .cta-info {
+            font-size: 12px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .cta-info-icon {
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        /* Mockup showcase */
+        .mockup-wrap {
+            position: relative;
+            margin: 20px auto 30px auto;
+            width: 82%;
+            max-width: 340px;
+        }
+
+        .mockup-glow {
+            display: none;
+            /* Removed neon glow completely */
+        }
+
+        .mockup-img {
+            position: relative;
+            width: 100%;
+            height: auto;
+            z-index: 2;
+            filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.45));
+            border-radius: 16px;
+        }
+
+        /* Feature Section */
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 20px;
+            letter-spacing: -0.4px;
+            color: var(--text-main);
+        }
+
+        .section-title span {
+            color: var(--accent);
+        }
+
+        .features-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 40px;
+        }
+
+        .feature-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px;
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            transition: var(--transition);
+        }
+
+        .feature-card:active {
+            border-color: var(--border-hover);
+            background: var(--bg-card-hover);
+        }
+
+        .feature-icon-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 6px;
+            background: rgba(8, 88, 78, 0.15);
+            border: 1px solid rgba(8, 88, 78, 0.25);
+            flex-shrink: 0;
+        }
+
+        .feature-icon-wrap svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--accent);
+        }
+
+        .feature-text h3 {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+
+        .feature-text p {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* Quick Info highlights */
+        .highlights {
+            background: var(--bg-card);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            padding: 24px 0;
+            margin-bottom: 40px;
+        }
+
+        .highlights-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            text-align: center;
+        }
+
+        .highlight-item h4 {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--accent);
+            margin-bottom: 2px;
+        }
+
+        .highlight-item p {
+            font-size: 10.5px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+
+        /* Interactive FAQ */
+        .faq {
+            margin-bottom: 48px;
+        }
+
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .faq-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .faq-question {
+            padding: 14px 18px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-main);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+            gap: 12px;
+        }
+
+        .faq-question svg {
+            width: 14px;
+            height: 14px;
+            fill: var(--text-muted);
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.25s cubic-bezier(0, 1, 0, 1), padding 0.25s ease;
+            padding: 0 18px;
+            color: var(--text-muted);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* Active FAQ styles */
+        .faq-item.active {
+            border-color: var(--primary);
+        }
+
+        .faq-item.active .faq-question {
+            color: var(--accent);
+        }
+
+        .faq-item.active .faq-question svg {
+            transform: rotate(180deg);
+            fill: var(--accent);
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+            padding-bottom: 14px;
+            transition: max-height 0.25s cubic-bezier(1, 0, 1, 0), padding 0.25s ease;
+        }
+
+        /* Bottom Sticky CTA Bar (triggers on scroll) */
+        .sticky-cta {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translate(-50%, 100%);
+            width: 100%;
+            max-width: 500px;
+            background: rgba(9, 9, 11, 0.95);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-top: 1px solid var(--border);
+            padding: 12px 20px;
+            box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.3);
+            z-index: 99;
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            justify-content: center;
+        }
+
+        .sticky-cta.visible {
+            transform: translate(-50%, 0);
+        }
+
+        .sticky-cta .btn-download {
+            padding: 12px 20px;
+            font-size: 14.5px;
+            border-radius: 8px;
+            max-width: 100%;
+            box-shadow: none;
+        }
+
+        /* Minimal Footer */
+        footer {
+            margin-top: auto;
+            background: #09090B;
+            padding: 40px 0 100px 0;
+            /* padding-bottom leaves room for sticky bar */
+            text-align: center;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 16px;
+            opacity: 0.8;
+        }
+
+        .footer-logo img {
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+        }
+
+        .footer-logo span {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--text-main);
+            letter-spacing: -0.2px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+            margin-bottom: 20px;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .footer-links span {
+            color: var(--border);
+            font-size: 10px;
+            user-select: none;
+        }
+
+        .footer-text {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.2);
+            line-height: 1.5;
+        }
+
+        /* Other Apps Grid */
+        .other-apps-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin: 20px 0 40px 0;
+            padding: 0 10px;
+        }
+
+        .app-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .app-item:active {
+            transform: scale(0.95);
+        }
+
+        .app-icon {
+            width: 58px;
+            height: 58px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            object-fit: cover;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+            transition: var(--transition);
+        }
+
+        .app-item:active .app-icon {
+            border-color: var(--accent);
+        }
+
+        .app-name {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-top: 8px;
+            line-height: 1.25;
+            word-wrap: break-word;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <a href="#" class="logo-wrap">
+                <img src="assets/icons/app_icon_padded.png" alt="Қуръони Карим Logo" class="logo-img">
+                <div class="brand-name">Қуръони Карим</div>
+            </a>
+            <a href="https://play.google.com/store/apps/details?id=com.quran.tj.quranapp" class="store-badge-link" id="header-cta" target="_blank">
+                <img src="assets/badge_google_play_ru.png" alt="Доступно в Google Play" style="height: 34px; width: auto;">
+            </a>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-badge">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" />
+                </svg>
+                Комилан ройгон ва бе таблиғ
+            </div>
+
+            <h1 class="hero-title">
+                Қуръони Карим<br><span>бо Тафсири Осонбаён</span>
+            </h1>
+
+            <p class="hero-subtitle">
+                Тарҷума, тафсир, ҳадис, қироат, таҷвид, ва ғайраҳо - ҳама дар як барнома.
+            </p>
+
+            <!-- Download Buttons -->
+            <div class="cta-container" style="flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 12px; max-width: 100%; padding: 0 10px;">
+                <a href="https://play.google.com/store/apps/details?id=com.quran.tj.quranapp" class="store-badge-link" id="hero-cta-btn" target="_blank">
+                    <img src="assets/badge_google_play_ru.png" alt="Доступно в Google Play" class="store-badge-img">
+                </a>
+                <a href="https://apps.apple.com/app/id6787344485" class="store-badge-link" id="hero-apple-cta-btn" target="_blank">
+                    <img src="assets/badge_app_store.svg" alt="Download on the App Store" class="store-badge-img">
+                </a>
+            </div>
+
+            <!-- Device Mockup -->
+            <div class="mockup-wrap">
+                <div class="mockup-glow"></div>
+                <img src="assets/app_mockup.png" alt="Quran App Mockup" class="mockup-img">
+            </div>
+        </section>
+
+        <!-- Features Grid Section -->
+        <section class="features" id="features">
+            <h2 class="section-title"><span>Хусусиятҳои барнома</span></h2>
+
+            <div class="features-list">
+                <!-- Quran translation -->
+                <div class="feature-card">
+                    <div class="feature-icon-wrap">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M21 5c-1.11-.9-2.45-1.17-3.7-.75L12 6.08L6.7 4.25c-1.25-.42-2.59-.15-3.7.75v12.5c1.11-.9 2.45-1.17 3.7-.75L12 18.5l5.3-2.25c1.25-.42 2.59-.15 3.7.75V5zM12 16.25V7.75l4.5-1.92v8.5l-4.5 1.92z" />
+                        </svg>
+                    </div>
+                    <div class="feature-text">
+                        <h3>Матни Қуръон ва Тарҷумаҳо</h3>
+                        <p>Қуръони Каримро бо транскрипсия ва тарҷумаҳои муътамади тоҷикӣ (Абуаломуддин, Хоҷамиров,
+                            Оятӣ) ва русӣ (Кулиев) мутолиа кунед.</p>
+                    </div>
+                </div>
+
+                <!-- Tafsir -->
+                <div class="feature-card">
+                    <div class="feature-icon-wrap">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M12 11.55C9.64 9.35 6.48 8 3 8v11c3.48 0 6.64 1.35 9 3.55 2.36-2.2 5.52-3.55 9-3.55V8c-3.48 0-6.64 1.35-9 3.55z" />
+                        </svg>
+                    </div>
+                    <div class="feature-text">
+                        <h3>Тафсири Осонбаён</h3>
+                        <p>Шарҳ ва тафсири муфассали ояҳо ба забони соддаву фаҳмои тоҷикӣ аз рӯи Тафсири Осонбаёни
+                            Абуаломуддин.</p>
+                    </div>
+                </div>
+
+                <!-- Саҳеҳи Бухорӣ -->
+                <div class="feature-card">
+                    <div class="feature-icon-wrap">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H8V4h12v12z" />
+                        </svg>
+                    </div>
+                    <div class="feature-text">
+                        <h3>Саҳеҳи Бухорӣ</h3>
+                        <p>Мухтасари Саҳеҳи Бухорӣ ба забони тоҷикӣ.</p>
+                    </div>
+                </div>
+
+                <!-- Prayer Times -->
+                <div class="feature-card">
+                    <div class="feature-icon-wrap">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z" />
+                        </svg>
+                    </div>
+                    <div class="feature-text">
+                        <h3>Вақтҳои дақиқи Намоз</h3>
+                        <p>Ҷадвали дақиқи вақтҳои намоз барои ҳама шаҳрҳои Тоҷикистон.</p>
+                    </div>
+                </div>
+
+                <!-- Vocabulary learning -->
+                <div class="feature-card">
+                    <div class="feature-icon-wrap">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z" />
+                        </svg>
+                    </div>
+                    <div class="feature-text">
+                        <h3>Омӯзиши луғатҳои Қуръон</h3>
+                        <p>Калимаҳои серистифодаи Қуръонро саҳифа ба саҳифа бо тарҷумаву тарзи талаффузашон омӯзед
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Tasbeeh and Duas -->
+                <div class="feature-card">
+                    <div class="feature-icon-wrap">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61.18.23.47.33.75.25.28-.08.49-.3.54-.58.12-.66.38-1.29.75-1.84.34-.51.8-.94 1.35-1.26.55-.32 1.17-.51 1.82-.57.65-.05 1.31.02 1.94.22.62.2 1.2.52 1.7.93.5.41.9 9.3 1.2 1.54.3.24.68.37 1.07.37.16 0 .32-.02.48-.06.28-.08.5-.29.56-.57.38-1.89.19-3.85-.56-5.64-.75-1.79-2.07-3.23-3.77-4.11a10.027 10.027 0 0 0-4.71-1.21c-.26 0-.52.01-.78.03z" />
+                        </svg>
+                    </div>
+                    <div class="feature-text">
+                        <h3>Дуоҳо ва Тасбеҳ</h3>
+                        <p>Маҷмӯаи дуоҳои рӯзмарраи Қуръонӣ, зикрҳо ва тасбеҳи электронии зебо бо ларзиш (вибрация)
+                            барои истифодаи осон.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Highlights strip -->
+    <section class="highlights">
+        <div class="container highlights-grid">
+            <div class="highlight-item">
+                <h4>100%</h4>
+                <p>Ройгон</p>
+            </div>
+            <div class="highlight-item">
+                <h4>0</h4>
+                <p>Таблиғот</p>
+            </div>
+            <div class="highlight-item">
+                <h4>Офлайн</h4>
+                <p>Бе интернет</p>
+            </div>
+        </div>
+    </section>
+
+    <main class="container">
+        <!-- Other Apps Section -->
+        <section class="other-apps" id="other-apps" style="margin-bottom: 48px;">
+            <h2 class="section-title">Барномаҳои дигари мо</h2>
+
+            <div class="other-apps-grid">
+                <!-- Саҳеҳи Бухорӣ -->
+                <a href="https://play.google.com/store/apps/details?id=com.quran.tj.bukhari" class="app-item"
+                    target="_blank">
+                    <img src="assets/bukhari.png" alt="Саҳеҳи Бухорӣ" class="app-icon">
+                    <div class="app-name">Саҳеҳи Бухорӣ</div>
+                </a>
+
+                <!-- Зикру дуоҳо -->
+                <a href="https://play.google.com/store/apps/details?id=com.quran.tj.dua" class="app-item"
+                    target="_blank">
+                    <img src="assets/duas.png" alt="Зикру дуоҳо" class="app-icon">
+                    <div class="app-name">Зикру дуоҳо</div>
+                </a>
+
+                <!-- Осори ниёгон -->
+                <a href="https://play.google.com/store/apps/details?id=com.masnavi.tj.masnavi" class="app-item"
+                    target="_blank">
+                    <img src="assets/masnavi.jpg" alt="Осори ниёгон" class="app-icon">
+                    <div class="app-name">Осори ниёгон</div>
+                </a>
+
+                <!-- Ҷаҳондон -->
+                <a href="https://geo.quran.tj" class="app-item" target="_blank">
+                    <img src="assets/jahondon.jpg" alt="Ҷаҳондон" class="app-icon">
+                    <div class="app-name">Ҷаҳондон</div>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Sticky Bottom CTA -->
+    <div class="sticky-cta" id="sticky-bar" style="gap: 12px; padding: 10px 16px;">
+        <a href="https://play.google.com/store/apps/details?id=com.quran.tj.quranapp" class="store-badge-link" id="sticky-cta-btn" target="_blank">
+            <img src="assets/badge_google_play_ru.png" alt="Доступно в Google Play" class="sticky-badge-img">
+        </a>
+        <a href="https://apps.apple.com/app/id6787344485" class="store-badge-link" id="sticky-apple-cta-btn" target="_blank">
+            <img src="assets/badge_app_store.svg" alt="Download on the App Store" class="sticky-badge-img">
+        </a>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-logo">
+                <img src="assets/icons/app_icon_padded.png" alt="Қуръони Карим Logo">
+                <span>Қуръони Карим</span>
+            </div>
+
+            <div class="footer-links">
+                <a href="https://www.quran.tj" target="_blank">quran.tj</a>
+                <span>&bull;</span>
+                <a href="https://www.instagram.com/app.quran.tj" target="_blank">Instagram</a>
+                <span>&bull;</span>
+                <a href="https://www.youtube.com/@balkhiverse" target="_blank">YouTube</a>
+                <span>&bull;</span>
+                <a href="mailto:info@quran.tj">info@quran.tj</a>
+            </div>
+
+            <p class="footer-text">
+                &copy; 2026 Quran.tj. Ҳамаи ҳуқуқҳо ҳифз шудаанд.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Interactive JS -->
+    <script>
+        // FAQ Accordion
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+
+                // Close all other items
+                faqItems.forEach(i => i.classList.remove('active'));
+
+                // Toggle active class on current
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // Sticky Bottom CTA Bar appearance control
+        const stickyBar = document.getElementById('sticky-bar');
+        const heroCta = document.getElementById('hero-cta-btn');
+
+        window.addEventListener('scroll', () => {
+            const heroRect = heroCta.getBoundingClientRect();
+            // Show sticky bar when the main download button is scrolled past
+            if (heroRect.bottom < 0) {
+                stickyBar.classList.add('visible');
+            } else {
+                stickyBar.classList.remove('visible');
+            }
+        });
+    </script>
+</body>
+
+</html>
